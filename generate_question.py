@@ -29,7 +29,7 @@ client = openai.OpenAI(base_url=openai_base_url, api_key=openai_api_key)
 record = []
 for j in range(len(subjects)):
     subject = subjects[j]
-    record.append({"id": subject.id, "name": subject.name, "quesions": []})
+    record.append({"id": subject.id, "name": subject.name, "questions": []})
     for i in range(5):
         response = client.responses.parse(
             model="gpt-5.2",
@@ -47,7 +47,7 @@ for j in range(len(subjects)):
         )
         data: Response = response.output_parsed
         print(data)
-        record[j]["quesions"].append(
+        record[j]["questions"].append(
             {
                 "title": data.question.title,
                 "content": data.question.content,
@@ -55,7 +55,7 @@ for j in range(len(subjects)):
             }
         )
         for comment in data.comments:
-            record[j]["quesions"][i]["comments"].append(
+            record[j]["questions"][i]["comments"].append(
                 {"title": comment.title, "content": comment.content}
             )
 print(record)
