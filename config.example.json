@@ -1,0 +1,9 @@
+{
+    "admin": {
+        "username": "admin",
+        "token": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    },
+    "base_url": "https://xxxx.work:8000",
+    "openai_base_url": "https://api.com/v1",
+    "openai_api_key": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+}
